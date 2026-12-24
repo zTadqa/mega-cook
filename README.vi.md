@@ -6,7 +6,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-![Version 11](https://img.shields.io/badge/v11-d9361f)
+![Version 11](https://img.shields.io/badge/version-11-d9361f)
 
 [English](README.md)
 
@@ -24,12 +24,13 @@
 
 ## Được gì
 
-| | |
-|---|---|
-| 💡 **Kể ý trước** | Nói ý bằng lời, rồi một bản phác. Bạn chưa gật thì chưa làm. |
-| 🖱️ **Thử thật** | Tự mở trang, bấm, gõ, ở cỡ máy tính và điện thoại. |
-| 🔒 **Không đụng chỗ khác** | Dặn "giữ nguyên" là nó so cũ với mới từng điểm ảnh. |
-| 🧠 **Nhớ gu** | "Nhớ là t ghét màu tím." Chỉ lưu trên máy bạn. |
+💡 **Kể ý trước.** Nói ý bằng lời, rồi một bản phác. Bạn chưa gật thì chưa làm.
+
+🖱️ **Thử thật.** Tự mở trang, bấm, gõ, ở cỡ máy tính và điện thoại.
+
+🔒 **Không đụng chỗ khác.** Dặn "giữ nguyên" là nó so cũ với mới từng điểm ảnh.
+
+🧠 **Nhớ gu.** "Nhớ là t ghét màu tím." Chỉ lưu trên máy bạn.
 
 ## Cứ nói bình thường
 

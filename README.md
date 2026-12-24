@@ -6,7 +6,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-![Version 11](https://img.shields.io/badge/v11-d9361f)
+![Version 11](https://img.shields.io/badge/version-11-d9361f)
 
 [Tiếng Việt](README.vi.md)
 
@@ -24,12 +24,13 @@
 
 ## What you get
 
-| | |
-|---|---|
-| 💡 **Idea first** | It pitches in words, then one sketch. Nothing is built before your yes. |
-| 🖱️ **Really tested** | It opens the page, clicks and types, on desktop and phone size. |
-| 🔒 **Nothing else moves** | Say "keep the rest" and it compares old and new, pixel by pixel. |
-| 🧠 **Knows your taste** | "Remember, I hate gradients." Kept on your machine only. |
+💡 **Idea first.** It pitches in words, then one sketch. Nothing is built before your yes.
+
+🖱️ **Really tested.** It opens the page, clicks and types, on desktop and phone size.
+
+🔒 **Nothing else moves.** Say "keep the rest" and it compares old and new, pixel by pixel.
+
+🧠 **Knows your taste.** "Remember, I hate gradients." Kept on your machine only.
 
 ## Just talk
 

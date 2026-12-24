@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bến Không Tên — Lam Thủy</title>
+<style>
+*{box-sizing:border-box}html{background:#061e29;color:#fff2d8;scroll-behavior:smooth}body,h1,h2,p,blockquote{margin:0}body{font-family:'Times New Roman',serif;--gold:#ffcb79}button,a,input{color:inherit;font:inherit}button,a{cursor:pointer;background:none;border:0;text-decoration:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px}button,a,label,small,.label{font:15px Arial,sans-serif}button:hover,a:hover{color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:4px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#041929;min-height:max(690px,100svh);display:flex;align-items:center;padding:110px 8vw}
+.art{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#03172980,transparent 65%),url(ben.png) 68% 50%/cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#021320ad,transparent 19%,transparent 78%,#031722a6),radial-gradient(ellipse at 20% 55%,#021627a8,transparent 46%)}
+header,footer{display:flex;align-items:center;justify-content:space-between}header{position:absolute;top:0;left:5%;width:90%;padding:22px 0;border-bottom:1px solid #fff0cc38}
+.brand{font:italic 27px 'Times New Roman',serif;letter-spacing:-1px}.boat{width:54px;color:var(--gold)}nav,.actions,.turn{display:flex;align-items:center;gap:32px}nav{background:#02172580;border-radius:40px;padding-left:23px;text-shadow:0 1px 4px black}
+.outline,.primary{border-radius:40px;padding:0 25px;border:1px solid var(--gold);color:var(--gold);background:#051d29e6}.primary,.outline:hover{background:var(--gold);color:#10202a;min-height:52px;font-weight:600}.outline:hover{min-height:46px}.primary:hover{background:#ffe0a3;color:#061e29}
+.label,.down{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px}.label:before{content:"";width:46px;border-top:1px solid}
+h1{font-size:min(9.35vw,15.5svh);font-weight:400;line-height:.96;letter-spacing:-.055em;margin: .22em 0 .28em}h1 span{display:block}h1 em{font-weight:400;color:var(--gold);padding-right:.1em}
+.lead{font-size:clamp(21px,1.85vw,33px);font-style:italic;line-height:1.4}.actions{margin-top:35px}.actions a{border-bottom:1px solid #ffce7880}.down{position:absolute;bottom:3.5%;font-size:10px;letter-spacing:.19em;color:#fff0cf}.down svg{color:var(--gold)}
+.fire{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 19% 28% at 77% 52%,#ffb02588,transparent);mix-blend-mode:screen;animation:glow 3.7s ease-in-out infinite alternate}
+@keyframes glow{0%,42%,78%{opacity:.18}38%,55%,100%{opacity:.83}}
+i.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffda83;box-shadow:0 0 6px 1px #ffae37;animation:drift 8s ease-in-out infinite;opacity:0}
+@keyframes drift{30%,65%{opacity:.94}100%{transform:translate(24px,-70px)}}
+section{padding:110px 8vw}#gioi-thieu{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;max-width:1450px;margin:auto}h2{font-weight:400;font-size:clamp(43px,5vw,82px);letter-spacing:-.04em;margin:22px 0}
+p,blockquote{font-size:clamp(21px,1.72vw,28px);line-height:1.6}p+p{margin-top:1em}small{line-height:1.7;color:#c2cfd0}.quotes{text-align:center;background:#092932;border-block:1px solid #ffcb7938}.quotes .label,.turn{justify-content:center}.quotes .label:before{display:none}blockquote{max-width:810px;margin:32px auto;font-style:italic;font-size:clamp(27px,3vw,46px);line-height:1.35;min-height:4.1em}.turn button,.close{width:46px;border:1px solid #ffcb7977;border-radius:50%;font-size:22px}.turn{color:var(--gold)}
+#dat-truoc{text-align:center}#dat-truoc .primary{margin:26px auto 0}footer{margin:0 6vw;padding:24px 0;border-top:1px solid #ffcb7938}
+dialog{color:inherit;border:1px solid #b69861;background:#092530;width:min(92%,710px);max-height:92svh;padding:0;border-radius:10px}dialog::backdrop{background:#001019db}body:has(dialog[open]){overflow:hidden}.bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;background:#092530;padding:14px 6%;border-bottom:1px solid #ffffff21}.inside{padding:30px 7% 42px}dialog p{font-size:21px;line-height:1.65}dialog .primary{margin-top:26px}#order{width:min(92%,480px)}form label,input{display:block;width:100%}label{margin-top:22px}input{background:#021b24;border:1px solid #809497;padding:14px;border-radius:4px;margin-top:9px;font-size:17px}form .primary{width:100%}form small{display:block;margin-top:16px;font-size:13px}#error{color:#ffbb98;font:16px Arial;margin-top:12px}
+@media(max-aspect-ratio: 6/5){
+.hero{align-items:flex-start;min-height:max(100svh,800px);padding:118px 7vw 80px}.art{top:auto;height:61%;background-position:76% center;mask-image:linear-gradient(transparent,#000 29%)}.hero:before{background:linear-gradient(transparent 78%,#031722bf)}h1{font-size:min(15vw,110px)}nav{padding:0;background:none}nav a,nav .sample{display:none}.actions{margin-top:20px;gap:22px}.lead{font-size:21px}header{padding:13px 0}.brand{font-size:22px;gap:6px}.boat{width:43px}.outline{padding:0 17px}.label{font-size:10px}.down{bottom:1.6%}#gioi-thieu{display:block}section{padding:70px 7%}#gioi-thieu div+div{margin-top:26px}.fire{background:radial-gradient(ellipse 26% 30% at 78% 52%,#ffb02588,transparent)}}
+@media(max-width:600px){.hero{min-height:max(100svh,740px);padding-top:106px}.art{height:54%;background-position:83% center}h1{font-size:16vw;margin:.3em 0 .35em}.actions .primary{padding:0 17px;min-height:48px}.actions{gap:16px}.actions a,.actions button{font-size:14px}.lead{font-size:5.1vw}.turn{gap:22px}dialog p{font-size:19px}.inside{padding-top:20px}.down{font-size:9px}.fire{background-position:center}.quotes blockquote{min-height:8.1em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fire,i.spark{display:none}}
+.down,.label{font-size:12px}@media(max-width:370px){.actions{gap:12px}.actions .primary{padding:0 12px;gap:7px}.actions a{gap:4px}.hero{padding-inline:5%}}@media(max-width:345px){.actions .primary svg{display:none}} </style>
+<body id="dau">
+<svg width="0" height="0" style="position:absolute"><symbol id="boat" viewBox="0 0 60 44"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2 24Q30 31 58 22L49 30Q30 34 10 30Z" fill="currentColor"/><path d="M13 26Q19 7 35 25M17 26Q22 13 30 26M5 35h33m5 0h10m-35 4h25M36 28l13-22M38 23l6-5-3-5m-4 0 9-2-6-3z"/></g></symbol></svg>
+<main>
+<div class="hero">
+<div class="art"><div class="fire"></div></div>
+<header><a class="brand" href="#dau"><svg class="boat" viewBox="0 0 60 44"><use href="#boat"/></svg>Lam Thủy</a><nav><a href="#gioi-thieu">Giới thiệu</a><button class="sample">Đọc thử</button><button class="outline buy">Đặt trước <span>↗</span></button></nav></header>
+<div class="copy"><div class="label">Tập truyện liên hoàn</div>
+<h1>Bến <span>Không <em>Tên</em></span></h1>
+<p class="lead">“Ai về tới thì gọi là bến.”</p>
+<div class="actions"><button class="primary sample" id="read"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Đọc thử chương 1</button><a href="#gioi-thieu">Về tập truyện <span>↓</span></a></div></div>
+<a class="down" href="#gioi-thieu"><svg width="15" height="34" viewBox="0 0 15 34" stroke="currentColor" fill="none"><path d="M7 0v32m-6-7 6 7 6-7"/></svg>Cuộn xuống</a>
+</div>
+<section id="gioi-thieu"><div><span class="label">Về tập truyện</span><h2>Bến Không Tên</h2><small>60 chương ngắn · 312 trang · Bìa mềm</small></div><div><p>Một xóm làm giấy dó bên khúc sông không ai nhớ tên. Ông Tư giữ bến, đêm nào cũng treo cây đèn bão nứt kính lên cột cho người về muộn.</p><p>Thảo về nhà sau đám tang cha. Trong túi áo cha có chiếc chìa khóa đồng không vừa ổ nào. Bé Na dán diều bằng mấy tờ giấy hỏng.</p><p>Mùa nước năm đó lên cao hơn mọi năm.</p><div class="actions"><button class="outline sample">Đọc thử chương 1 →</button></div></div></section>
+<section class="quotes"><div aria-live="polite"><span class="label" id="chapter"></span><blockquote></blockquote></div><div class="turn"><button aria-label="Trích đoạn trước" id="prev">←</button><small id="count"></small><button aria-label="Trích đoạn tiếp" id="next">→</button></div></section>
+<section id="dat-truoc"><small>Ra mắt ngày 18 tháng 1 năm 2027</small><h2>Bến Không Tên</h2><p>Lam Thủy · 138.000đ</p><button class="primary buy">Đặt trước ↗</button></section></main>
+<footer><a href="#dau" class="brand"><svg class="boat" viewBox="0 0 60 44"><use href="#boat"/></svg>Lam Thủy</a><a href="#dau">Về đầu trang ↑</a></footer>
+<dialog id="reader" aria-label="Đọc thử chương 1"><div class="bar"><span class="label">Đầu chương 1</span><button class="close" aria-label="Đóng">×</button></div><div class="inside"><p>Nước lên từ lúc nào không ai để ý. Thảo xuống xe ở đầu dốc, xách cái túi vải, đi bộ nốt đoạn đường đất. Xóm vẫn mùi giấy ẩm. Tiếng máy xeo đều đều bên kia tường, y như hồi Thảo đi.</p><p>Ông Tư ngồi ở bến, lưng quay ra đường. Ông không hỏi Thảo về bao lâu. Ông chỉ nhích qua một bên, chừa nửa tấm ván.</p><p>“Bến này tên gì hả ông?” Thảo hỏi, dù đã sống ở đây mười chín năm.</p><p>Ông Tư nhìn mặt nước một lúc. “Ai về tới thì gọi là bến.”</p><button class="primary buy">Đặt trước · 138.000đ ↗</button></div></dialog>
+<dialog id="order" aria-label="Đặt trước"><div class="bar"><span class="label">Đặt trước</span><button class="close" aria-label="Đóng">×</button></div><div class="inside"><form novalidate><p>Bến Không Tên · 138.000đ</p><small>Bìa mềm · Ra mắt 18/1/2027</small><label>Họ và tên<input id="name" autocomplete="name" required></label><label>Số điện thoại<input id="phone" type="tel" autocomplete="tel" required></label><div role="alert" id="error"></div><button class="primary">Xác nhận đặt trước</button><small>Bản thử nghiệm. Thông tin chỉ hiển thị trên máy này và không được gửi đi.</small></form><div hidden id="done"><p>Đã ghi nhận đặt trước.</p><small>Đây là bản thử nghiệm. Chưa có đơn hàng nào được gửi đi.</small><br><button class="primary" id="finish">Đóng</button></div></div></dialog>
+<script>
+const find=s=>document.querySelector(s), reader=find('#reader'), order=find('#order'),form=find('form')
+const excerpts=[["Trong góc bến có cây đèn bão nứt kính, đường nứt chạy chéo như một con sông nhỏ.","3"],["Đêm mất điện, ông Tư thắp lại cây đèn bão, ánh sáng lọt qua vết nứt in lên vách thành hình một nhánh sông.","11"],["Bé Na dán con diều bằng giấy dó hỏng, tờ giấy có vệt nước loang ở giữa.","16"],["Bà Sáu nhìn chìa khóa đồng rồi nói nó không mở cửa, nó là quả cân của cái cân thuốc ngày xưa.","33"],["Hôm nước lên cao nhất, cây đèn bão treo ở cột bến, ai về muộn cũng nhìn vết sáng hình sông mà cập vào.","38"],["Kính đèn vỡ hẳn, ông Tư không thay, ông để ngọn lửa trần và nói giờ sông đã ra khỏi đèn rồi.","52"]]
+let index=0
+function show(i){
+ index=(i+excerpts.length)%excerpts.length
+ const [sentence,number]=excerpts[index]
+ find('#chapter').textContent='Chương '+number
+ find('blockquote').textContent='“'+sentence+'”'
+ find('#count').textContent='0'+(index+1)+' / 06'
+}
+show(0)
+find('#prev').onclick=()=>show(index-1)
+find('#next').onclick=()=>show(index+1)
+document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{reader.showModal();reader.scrollTop=0})
+document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>{order.showModal();order.scrollTop=0})
+document.querySelectorAll('.close,#finish').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+form.onsubmit=e=>{
+ e.preventDefault()
+ const name=find('#name'),phone=find('#phone')
+ function fail(field,msg){find('#error').textContent=msg;field.focus()}
+ if(!name.value.trim())return fail(name,'Bạn điền tên nhé.')
+ if(!/^(0|\+84)[0-9]{9,10}$/.test(phone.value.replace(/[ .()-]/g,'')))return fail(phone,'Bạn kiểm tra lại số điện thoại nhé.')
+ form.hidden=true
+ find('#done').hidden=false
+ find('#finish').focus()
+}
+order.onclose=()=>{if(form.hidden)form.reset();form.hidden=false;find('#done').hidden=true;find('#error').textContent=''}
+for(let n=0;n<17;n++){
+ const dot=document.createElement('i')
+ dot.className='spark'
+ dot.style.cssText='left:'+(34+n*19%58)+'%;top:'+(29+n*29%58)+'%;animation-delay:-'+n*1.31+'s'
+ find('.art').append(dot)
+}
+</script></body></html>

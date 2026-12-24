@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Broken form</title>
+<style>
+@font-face{font-family:Limited;src:local("Arial");unicode-range:U+0000-007F}
+body{margin:18px;font:18px/24px Limited,"Times New Roman";background:white}
+#opener{width:112px;height:32px;background:skyblue;animation:arrive .85s both}
+@keyframes arrive{from{transform:translateX(130px)}}
+@media(max-width:500px){#opener{margin-left:110vw}}
+@media(max-width:500px) and (prefers-reduced-motion:no-preference){#opener{margin-left:0}}
+@keyframes stalled{from,to{transform:translateX(0)}}
+@media(max-width:350px){#opener{animation-name:stalled;margin-left:0}}
+p{margin:10px 0}
+header,.mask{position:fixed;left:12px;top:8px;width:250px;height:42px;background:#293340;color:white;z-index:4}
+.mask{position:absolute;top:56px;background:purple}
+#cut{white-space:nowrap;width:84px;overflow:hidden}
+ul{height:45px;overflow:hidden;margin:10px 0}
+label{position:relative;display:block;width:288px;height:45px}
+input,output{box-sizing:border-box;font:26px/36px Limited,"Times New Roman";padding:0 3px;width:275px;color:transparent}
+input:focus{outline:3px solid #101010}
+output{position:absolute;left:2px;top:2px;pointer-events:none;color:black;opacity:.35}
+output b{font-weight:normal;display:inline-block}
+output.busy b{background:teal}
+i{position:absolute;left:8px;top:6px;width:2px;height:28px;background:red;pointer-events:none}
+</style>
+<header>Fixed bar</header><p>Text behind bar</p>
+<div class="mask"></div><p>Text behind patch</p>
+<div id="opener"></div><p id="cut">This title is too long</p>
+<ul><li>First</li><li>Second</li><li>Lost at the bottom</li></ul>
+<label><input id="name" aria-label="Name"><output></output><i></i></label>
+<input aria-label="Address" id="lost">
+<p>ă và ễ</p>
+<button id="go" type="button">Next</button>
+<script>
+const f=document.querySelector('#name'),out=document.querySelector('output');
+f.oninput=()=>{
+  if(f.value==='aaa')f.value+='!';
+  out.replaceChildren(...Array.from(f.value,c=>{const b=document.createElement('b');b.textContent=c;return b}));
+};
+f.addEventListener('compositionstart',()=>out.className='busy');
+f.addEventListener('compositionend',()=>out.className='');
+document.querySelector('#go').onclick=()=>{console.error('fixture: content disappeared');document.body.replaceChildren()};
+</script>

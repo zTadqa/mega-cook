@@ -1,0 +1,14 @@
+body { margin:0 }
+.scene { --p:0 }
+.stage canvas { position:absolute; inset:0; width:100%; height:100% }
+.words { position:relative }
+@media screen {
+  .film .scene { height:calc(var(--long)*100svh) }
+  .film .stage { position:sticky; top:0; height:100svh; overflow:hidden }
+}
+html:not(.film) .stage canvas { display:none }
+@media print {
+  .stage canvas { display:none }
+  .scene, .stage, .words { position:static!important; height:auto!important; overflow:visible!important }
+  .words, .words * { opacity:1!important; visibility:visible!important; transform:none!important }
+}

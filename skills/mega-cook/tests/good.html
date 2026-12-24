@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Readable form</title>
+<style>
+body,input,button{font:18px/1.5 "Segoe UI",sans-serif}
+body{margin:20px;background:white;color:#202020}
+h1{font-size:22px}
+input{display:block;margin:10px 0;outline-offset:2px}
+input:focus{outline:2px solid #0479c8}
+#opener{width:110px;height:34px;background:skyblue}
+.play{animation:arrive .78s both}
+@keyframes arrive{from{transform:translateX(115px)}}
+#message{width:200px;transition:transform .45s}
+.shift{transform:translateX(55px)}
+</style>
+<main>
+<h1>Thông tin</h1>
+<div id="opener"></div>
+<p id="cut">Tên và địa chỉ</p>
+<ul><li>Ánh</li><li>Hằng</li><li>Nguyễn</li></ul>
+<label>Họ tên <input id="name"></label>
+<button id="go" type="button">Next</button>
+<p id="message">Đi tiếp</p>
+</main>
+<script>
+function show(){if(!document.hidden)document.querySelector('#opener').classList.add('play')}
+show();document.addEventListener('visibilitychange',show);
+document.querySelector('#go').onclick=()=>{
+ document.querySelector('#message').classList.toggle('shift');
+ history.pushState({},'', '#next');
+};
+</script>

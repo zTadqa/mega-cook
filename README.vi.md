@@ -2,40 +2,61 @@
 
 # MEGA COOK
 
-**AI kể ý tưởng trước, vẽ một bản phác, bạn gật mới làm thật, rồi tự mở trang ra dùng thử trước khi nói "xong".**
+**Làm web, bìa, ảnh mà nhìn không ra mùi AI.<br>Bạn gật ý tưởng trước. Nó tự kiểm bài sau.**
 
-Skill thiết kế cho Claude Code và Codex · [English](README.md)
+![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
+![Codex](https://img.shields.io/badge/Codex-1f3fbf)
+![Version 11](https://img.shields.io/badge/v11-d9361f)
+
+[English](README.md)
 
 <img src="docs/salt-page.jpg" alt="Trang web Muối Bà Sáu Lạc" width="100%">
 
 <table><tr>
-<td width="33%"><img src="docs/cover-bowls.jpg" alt="Bìa sách Dư Một Cái Chén, con gà vẽ trên chồng chén"></td>
-<td width="33%"><img src="docs/cover-people.jpg" alt="Bìa sách Dư Một Cái Chén, người đội chén con gà"></td>
-<td width="33%"><img src="docs/cover-rice.jpg" alt="Bìa sách Cơm nguội, tên sách nằm trong đáy chảo cháy"></td>
+<td width="33%"><img src="docs/cover-bowls.jpg" alt="Bìa sách, con gà vẽ trên chồng chén"></td>
+<td width="33%"><img src="docs/cover-people.jpg" alt="Bìa sách, người đội chén con gà"></td>
+<td width="33%"><img src="docs/cover-rice.jpg" alt="Bìa sách, tên sách nằm trong đáy chảo cháy"></td>
 </tr></table>
 
 <sub>Làm bằng skill này cho khách hàng tưởng tượng.</sub>
 
 </div>
 
-## Nó giúp gì
+## Được gì
 
-- **Đỡ làm lại.** Bạn chốt ý tưởng và bản phác trước, chưa ưng thì sửa lúc còn rẻ.
-- **Đỡ "xong" giả.** Nó mở trang ở cỡ máy tính và điện thoại, bấm, gõ, quay lại, rồi mới báo xong.
-- **Không đụng chỗ khác.** Dặn "giữ nguyên phần còn lại" thì nó so trang cũ với trang mới từng điểm ảnh.
-- **Nhớ gu.** Nói "nhớ là..." thì lần sau nó làm theo. Sổ gu chỉ nằm trên máy bạn.
-- **Đứt giữa chừng thì làm tiếp được.**
-
-## Nói sao cũng được
-
-| Bạn nói | Nó làm |
+| | |
 |---|---|
-| "Làm trang cho tiệm bánh" | kể ý, vẽ phác, làm trang |
-| "Nhìn phèn quá" | tìm chỗ yếu nhất rồi sửa |
-| "Menu lag trên điện thoại" | tái hiện lỗi, sửa, thử lại |
-| "Làm luôn" | bỏ qua hai lần hỏi |
+| 💡 **Kể ý trước** | Nói ý bằng lời, rồi một bản phác. Bạn chưa gật thì chưa làm. |
+| 🖱️ **Thử thật** | Tự mở trang, bấm, gõ, ở cỡ máy tính và điện thoại. |
+| 🔒 **Không đụng chỗ khác** | Dặn "giữ nguyên" là nó so cũ với mới từng điểm ảnh. |
+| 🧠 **Nhớ gu** | "Nhớ là t ghét màu tím." Chỉ lưu trên máy bạn. |
 
-## Tốn cỡ nào
+## Cứ nói bình thường
+
+> "Làm trang cho tiệm bánh"
+>
+> "Nhìn phèn quá"
+>
+> "Menu lag trên điện thoại"
+>
+> "Làm luôn" (khỏi hỏi)
+
+## Cài
+
+Cần Node, Python 3, Microsoft Edge và `playwright-core`. Có Codex thì tốt, không có cũng chạy.
+
+```
+npm install -g playwright-core
+git clone https://github.com/zTadqa/mega-cook.git
+cd mega-cook
+python install.py
+```
+
+Bản cũ được giữ lại, gõ `python install.py rollback` là quay về.
+
+<details>
+<summary><b>Thời gian, tốn bao nhiêu</b></summary>
+<br>
 
 Số từ bài thử nhỏ của tụi mình, tháng 12/2026, chỉ để tham khảo.
 
@@ -47,11 +68,17 @@ Số từ bài thử nhỏ của tụi mình, tháng 12/2026, chỉ để tham k
 
 Bảy việc sửa nhỏ, cùng một model: bản 11 đúng 7, bản 8.1 đúng 1.
 
-## Nhược điểm
+</details>
+
+<details>
+<summary><b>Nhược điểm</b></summary>
+<br>
 
 - Làm trang mới chậm và nặng. Cần trang dùng tạm thì đừng dùng skill này.
 - Claude vẽ một mình chưa đều tay bằng Codex.
 - Mới thử trên Windows 11.
 - Điện thoại thật, bàn phím thật, video và 3D vẫn cần bạn tự nhìn.
 
-Cách cài nằm ở [bản tiếng Anh](README.md#install). Repo để xem, muốn dùng thì hỏi chủ repo trước.
+</details>
+
+<sub>Repo để xem. Muốn cài, chép hay sửa thì hỏi chủ repo trước, xem [NOTICE.md](NOTICE.md).</sub>

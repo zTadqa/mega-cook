@@ -2,17 +2,13 @@
 
 # MEGA COOK
 
-**Your AI tells you the idea first, draws one sketch, builds it, then opens the page and uses it before saying "done".**
+**Pages, covers and pictures that don't look AI-made.<br>You say yes to the idea first. It checks its own work last.**
 
-A design skill for Claude Code and Codex
+![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
+![Codex](https://img.shields.io/badge/Codex-1f3fbf)
+![Version 11](https://img.shields.io/badge/v11-d9361f)
 
-![Version 11](https://img.shields.io/badge/version-11-d9361f)
-![Claude Code](https://img.shields.io/badge/Claude_Code-works-1f3fbf)
-![Codex](https://img.shields.io/badge/Codex-works-1f3fbf)
-![Windows 11](https://img.shields.io/badge/tested_on-Windows_11-f2a516)
-![Read only](https://img.shields.io/badge/licence-read_only-444)
-
-[Tiếng Việt](README.vi.md) · [How it works](#how-it-works) · [What to say](#what-to-say) · [Numbers](#numbers) · [Weak spots](#weak-spots)
+[Tiếng Việt](README.vi.md)
 
 <img src="docs/salt-page.jpg" alt="Web page for a salt maker: a laughing old woman in a cone hat holds up a grain of salt" width="100%">
 
@@ -26,39 +22,41 @@ A design skill for Claude Code and Codex
 
 </div>
 
-## Why
+## What you get
 
-Ask an AI for a web page and you often get the same one: dark background, one glow, three cards. Then it says "done" without ever opening it.
-
-MEGA COOK changes two things. You agree on the idea before anything is built, and the result is tried in a real browser before you see it.
-
-## How it works
-
-| | Step | You |
-|---|---|---|
-| 1 | It tells you the idea in a few plain sentences | say yes, or what is off |
-| 2 | It draws one sketch | say yes, or what is off |
-| 3 | It builds the real thing | wait |
-| 4 | It opens the page on desktop and phone size, clicks, types, goes back | wait |
-| 5 | It sends the link and names what it saw but left alone | look |
-
-In a hurry? "Just do it" skips steps 1 and 2. Small fixes never ask.
-
-## What to say
-
-You don't need commands. Everyday English or Vietnamese is enough.
-
-| You say | It does |
+| | |
 |---|---|
-| "Make a page for a small bakery" | idea, sketch, page |
-| "This looks cheap" | finds the weakest spot and fixes it |
-| "The menu lags on my phone" | repeats the problem, fixes it, tries it again |
-| "Keep everything else" | compares the old and new page, pixel by pixel |
-| "Remember: I hate gradients" | writes it down for next time, on your machine only |
+| 💡 **Idea first** | It pitches in words, then one sketch. Nothing is built before your yes. |
+| 🖱️ **Really tested** | It opens the page, clicks and types, on desktop and phone size. |
+| 🔒 **Nothing else moves** | Say "keep the rest" and it compares old and new, pixel by pixel. |
+| 🧠 **Knows your taste** | "Remember, I hate gradients." Kept on your machine only. |
 
-`/mega-cook` in Claude Code and `$mega-cook` in Codex call it by hand.
+## Just talk
 
-## Numbers
+> "Make a page for a small bakery"
+>
+> "This looks cheap"
+>
+> "The menu lags on my phone"
+>
+> "Just do it" (skips the questions)
+
+## Install
+
+You need Node, Python 3, Microsoft Edge and `playwright-core`. Codex is optional.
+
+```
+npm install -g playwright-core
+git clone https://github.com/zTadqa/mega-cook.git
+cd mega-cook
+python install.py
+```
+
+It goes into `~/.claude/skills` and `~/.codex/skills`, whichever you have. Your older `mega-cook` is kept: `python install.py rollback` brings it back.
+
+<details>
+<summary><b>Time and cost</b></summary>
+<br>
 
 From our own tests in December 2026. They are small, so read them as a hint.
 
@@ -77,7 +75,11 @@ Of the six that 8.1 missed, two were broken work and four were a last message wi
 
 The shares are from our plans, yours will differ. We never measured against using no skill at all.
 
-## Weak spots
+</details>
+
+<details>
+<summary><b>Weak spots</b></summary>
+<br>
 
 - **A new page is slow and heavy.** For a quick throwaway page, skip this skill.
 - **It asks twice** before a new design, unless you tell it not to.
@@ -85,19 +87,6 @@ The shares are from our plans, yours will differ. We never measured against usin
 - **Only tried on Windows 11.** macOS and Linux may break.
 - **Some things need your eyes:** a real phone, a real keyboard, video and 3D.
 
-## Install
+</details>
 
-You need Node, Python 3, Microsoft Edge and `playwright-core`. Codex is optional.
-
-```
-npm install -g playwright-core
-git clone https://github.com/zTadqa/mega-cook.git
-cd mega-cook
-python install.py
-```
-
-It goes into `~/.claude/skills` and `~/.codex/skills`, whichever you have. Your older `mega-cook` is kept: `python install.py rollback` brings it back.
-
-## Licence
-
-Public to read, not free to use. Ask the owner before you install, copy or change it. Details in [NOTICE.md](NOTICE.md).
+<sub>Public to read, not free to use. Ask the owner before you install, copy or change it. Details in [NOTICE.md](NOTICE.md).</sub>

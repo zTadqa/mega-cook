@@ -6,9 +6,9 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-![Version 11](https://img.shields.io/badge/version-11-d9361f)
+[![Version 11.1.0](https://img.shields.io/badge/version-11.1.0-d9361f)](CHANGELOG.md)
 
-[English](README.md)
+[English](README.md) · [Có gì mới](CHANGELOG.md)
 
 <img src="docs/salt-page.jpg" alt="Trang web Muối Bà Sáu Lạc" width="100%">
 
@@ -32,6 +32,8 @@
 
 🧠 **Nhớ gu.** "Nhớ là t ghét màu tím." Chỉ lưu trên máy bạn.
 
+🧹 **Việc lớn vẫn gọn.** Chia ra nhiều chat, chỉ nói với bạn ở một chat, xong thì tự cất mấy chat kia.
+
 ## Cứ nói bình thường
 
 > "Làm trang cho tiệm bánh"
@@ -54,6 +56,8 @@ python install.py
 ```
 
 Bản cũ được giữ lại, gõ `python install.py rollback` là quay về.
+
+Cập nhật: `git pull` rồi chạy lại `python install.py`.
 
 <details>
 <summary><b>Thời gian, tốn bao nhiêu</b></summary>

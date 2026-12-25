@@ -1,5 +1,5 @@
 interface:
-  display_name: "MEGA COOK V11"
+  display_name: "MEGA COOK"
   short_description: "Design and fix pages, then use them like the user does before showing them"
   default_prompt: "Use $mega-cook for this design request."
 policy:

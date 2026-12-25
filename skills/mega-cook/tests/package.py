@@ -8,7 +8,7 @@ SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
 REFS = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "references").glob("*.md"))}
 TEXT = SKILL + "\n".join(REFS.values())
 bad = []
-SPLIT = 2050  # 1,000 until 23/12, the rest lets a split job survive a crash of the app and clears finished chats away
+SPLIT = 2600  # 1,000 until 23/12, the rest lets a split job survive a crash of the app, clears finished chats away and lets only the manager talk to the user
 
 
 beside = {name: subprocess.Popen([sys.executable, *flags, "-B", "-X", "utf8", str(ROOT / f"tests/{name}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace") for name, flags in (("ledger", ["-I"]), ("research", []))}
@@ -27,6 +27,13 @@ need("disable-model-invocation" not in front, "Claude cannot start the skill by 
 need(re.search(r"^[^\n]*giữ cái này[^\n]*taste\.cjs", SKILL, re.M) and "shelf.py add" in subprocess.run(["node", str(ROOT / "scripts/taste.cjs")], capture_output=True, encoding="utf-8", timeout=30).stderr, "a look they keep or drop in a fresh chat is written down nowhere")
 need(re.search(r"^- New [^\n]*\bcover\b[^\n]*→[^\n]*\bnew\b", SKILL, re.M) and not re.search(r"^- Appearance[^\n]*cover", SKILL, re.M), "a new cover does not meet the two questions, idea and sketch")
 need("allow_implicit_invocation: true" in (ROOT / "agents/openai.yaml").read_text(encoding="utf-8"), "Codex cannot start the skill by itself")
+
+version = re.search(r"^# MEGA COOK (\d+\.\d+\.\d+)$", SKILL, re.M)
+need(version, "SKILL.md names no version like 11.1.0")
+if version and (log := ROOT.parents[1] / "CHANGELOG.md").is_file():  # only in the repo, not in an installed copy
+    need(re.search(r"^## \[([\d.]+)\]", log.read_text(encoding="utf-8"), re.M)[1] == version[1], "CHANGELOG.md does not begin with the version of SKILL.md")
+    for page in ("README.md", "README.vi.md"):
+        need(f"badge/version-{version[1]}-" in (log.parent / page).read_text(encoding="utf-8"), f"{page} shows another version")
 
 named = set(re.findall(r"\b([a-z-]+\.md)\b", TEXT)) | {w + ".md" for w in re.findall(r"\b[a-z]+\b", SKILL) if w + ".md" in REFS}
 need(named >= set(REFS), f"never mentioned: {sorted(set(REFS) - named)}")

@@ -1,6 +1,6 @@
 """python install.py            put MEGA COOK into Claude Code and Codex (only the ones found on this machine)
 python install.py rollback   put back what was there before the last install"""
-import hashlib, os, shutil, sys, time
+import hashlib, os, re, shutil, sys, time
 from pathlib import Path
 
 HOME = Path(os.environ.get("MEGA_HOME") or Path.home())
@@ -8,6 +8,8 @@ SRC = Path(__file__).resolve().parent / "skills/mega-cook"
 KEEP = HOME / ".mega-cook/installed-before"
 HOSTS = [n for n in (".claude", ".codex") if (HOME / n).is_dir()]
 OLD = ("mega-cook", "mega-cook-v11")  # the second is the name of the trial
+
+VERSION = re.search(r"^# MEGA COOK (\S+)", (SRC / "SKILL.md").read_text(encoding="utf-8"), re.M)[1]
 
 
 def mark(folder):
@@ -33,7 +35,7 @@ def install():
             if (skills / name).exists():
                 shutil.move(skills / name, stamp / host / name)
         new.rename(skills / "mega-cook")
-        print(f"{host}: installed, before it: {', '.join(p.name for p in (stamp / host).iterdir()) or 'nothing'}")
+        print(f"{host}: MEGA COOK {VERSION} installed, before it: {', '.join(p.name for p in (stamp / host).iterdir()) or 'nothing'}")
     print(f"Kept in {stamp}\nBack: python install.py rollback")
 
 

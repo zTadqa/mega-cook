@@ -1,7 +1,7 @@
 // node tests/parts.test.cjs  •  a job over three made-up chats survives a crash of the app: only the part that was cut off is named, and going on repeats nothing
 'use strict';
 const assert=require('node:assert/strict'), fs=require('node:fs'), os=require('node:os'), path=require('node:path'), {spawn,spawnSync}=require('node:child_process');
-const script=require.resolve('../scripts/parts.cjs'), box=fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),'phần-'))), root=path.join(box,'dự án'), book=path.join(root,'.mega/parts.jsonl');
+const script=require.resolve('../scripts/parts.cjs'), box=fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(),'phần-'))), root=path.join(box,'dự án '+process.pid), book=path.join(root,'.mega/parts.jsonl');
 const chat=(n,pid)=>({...process.env,CODEX_HOME:path.join(box,'codex'),USERPROFILE:box,HOME:box,CLAUDE_CODE_SESSION_ID:'s-'+n,CLAUDE_CODE_HOST_SESSION_ID:'local_'+n,CLAUDE_PID:String(pid)});
 const call=(env,...args)=>{ const r=spawnSync(process.execPath,[script,root,...args],{encoding:'utf8',env,windowsHide:true}); assert.equal(r.status,0,r.stderr); return r.stdout };
 const look=()=>{ const was=fs.readFileSync(book), out=call(chat('boss',process.pid)); assert.deepEqual(fs.readFileSync(book),was,'the look writes'); assert.deepEqual(fs.readdirSync(path.join(root,'.mega')),['parts.jsonl']); return out };
@@ -58,6 +58,13 @@ for(let i=done+1;i<5;i++){
     const last=+/Last finished step: step (\d)/.exec(r)[1]; assert.equal(spawnSync(process.execPath,['-e',worker,String(last)],{env:chat('ba',0)}).status,0);
     assert.equal(fs.readFileSync(work,'utf8'),'step 1\nstep 2\nstep 3\nstep 4\n','something was done twice or lost');
     r=look(); assert.match(r,/^done +ba: step 4$/m); assert.match(r,/Wake nobody/);
+    // Finished chats are named for clearing away, once, and stay on file as the index. The manager's own chat never is.
+    assert.match(r,/^ba: archive_session local_ba$/m); assert.match(r,/^một: archive_session local_một$/m);
+    assert.equal(spawnSync(process.execPath,[script,root,'away','hai','x'],{env:boss}).status,2,'a part that is not done was cleared away');
+    call(boss,'away','ba','work.txt'); r=look();
+    assert.match(r,/^done +ba: step 4\. Chat local_ba cleared away, result: work\.txt$/m); assert.doesNotMatch(r,/archive_session local_ba/); assert.match(r,/archive_session local_một/);
+    call(boss,'add','own','card','--chat','x'); assert.match(call(boss,'done','own','here'),/manager only/); assert.doesNotMatch(look(),/^own: /m);
+    call(chat('ba',process.pid),'step','ba','more'); call(chat('ba',process.pid),'done','ba','again'); assert.match(look(),/^ba: archive_session local_ba$/m,'taken up again, its chat stays forever');
     // Codex tells no process, there only silence counts. A pause is over ten minutes after its hour.
     const codexEnv={...boss,CLAUDE_CODE_SESSION_ID:'',CODEX_THREAD_ID:'thread-7'};
     call(codexEnv,'step','hai','one','--next','two'); assert.match(look(),/^working +hai/m);

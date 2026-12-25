@@ -4,6 +4,7 @@
 // node parts.cjs FOLDER step PART "what is finished" --next "what comes" [--job OUT.txt]  the part itself, after every step (--job: OUT of astra.sh, before it starts)
 // node parts.cjs FOLDER wait PART "why" --until 14:30                                 the part pauses, for a quota or for the user
 // node parts.cjs FOLDER done PART "evidence"
+// node parts.cjs FOLDER away PART "where the result is"                             the manager, once the part is checked and its chat cleared away: stays on file as the index
 const fs=require('node:fs'), os=require('node:os'), path=require('node:path'), {spawnSync}=require('node:child_process');
 const {me,alive,clock,place,room,save}=require('./keep.cjs');
 const LATE=10*60000, QUIET=30*60000, book=root=>path.join(root,'.mega/parts.jsonl');
@@ -71,11 +72,15 @@ function job(out) {
   return size(out+'.job') ? ` Its Codex job was cut off: bash "${S}/astra.sh" --resume "${out}" goes on with it, never start it again.` : ` Its Codex job never started (${out}).`;
 }
 function report(root) {
-  const all=parts(root), now=Date.now(), lines=[], wake=[];
+  const all=parts(root), now=Date.now(), lines=[], wake=[], tidy=[];
   if (!all.length) return 'No split job here.';
   for (const p of all) {
     const seen=sign(p), ago=Math.round((now-seen)/60000), at=`last sign ${ago} min ago`, last=p.did ? `, finished: ${p.did}` : '', next=p.next ? `, next: ${p.next}` : '';
-    if (p.state==='done') { lines.push(`done      ${p.part}: ${p.did}`); continue }
+    if (p.state==='done') {
+      lines.push(`done      ${p.part}: ${p.did}${p.away ? `. Chat ${p.chat} cleared away, result: ${p.away}` : ''}`);
+      if (!p.away && p.session && p.chat!==me().id) tidy.push(p); // a part done in the manager's own chat leaves nothing to clear
+      continue;
+    }
     if (p.state==='waiting') { lines.push(`waiting   ${p.part}: not begun, ${p.task}`); continue }
     if (p.until>now) { lines.push(`paused    ${p.part}: until ${clock(p.until)}, ${p.why}`); continue }
     // The chat's own process tells at once. Without one only silence tells.
@@ -84,15 +89,17 @@ function report(root) {
     lines.push(`CUT OFF   ${p.part}: ${at}${last}${next}`);
     wake.push([p,`GO ON ${p.part}. You were cut off.${p.task ? ` Task: ${p.task}.` : ''}${p.did ? ` Last finished step: ${p.did}.` : ' No step was finished.'}${p.next ? ` Next: ${p.next}.` : ''}${job(p.job)} Look first at what is there already, repeat nothing that is finished.`]);
   }
-  if (!wake.length) return [...lines,'','Nothing was cut off. Wake nobody.'].join('\n');
-  return [...lines,'',`NOW wake only ${wake.map(([p])=>p.part).join(', ')}, with exactly these words. Claude: SendMessage to the id, does list_sessions show it working → leave it. Codex: the user clicks the link and sends the words.`,
+  const clear=tidy.length ? ['','NOW check these reports, then clear their chats away, never one the user is talking in, and put each on file: parts.cjs FOLDER away PART "where the result is"',
+    ...tidy.map(p=>`${p.part}: ${p.who==='Codex' ? `codex archive ${p.chat}` : `archive_session ${p.chat}`}`)] : [];
+  if (!wake.length) return [...lines,'','Nothing was cut off. Wake nobody.',...clear].join('\n');
+  return [...lines,...clear,'',`NOW wake only ${wake.map(([p])=>p.part).join(', ')}, with exactly these words. Claude: SendMessage to the id, does list_sessions show it working → leave it. Codex: the user clicks the link and sends the words.`,
     ...wake.map(([p,text])=>`${p.who==='Codex' ? `[${p.part}](codex://threads/${p.chat})` : p.chat||'no chat known, do it here'}: ${text}`),
     'To the user one line: what goes on again. Never ask them which part.'].join('\n');
 }
 function main([folder,what,part,text,...more]) {
   const root=folder && room(folder), flag=k=>{ const i=more.indexOf('--'+k); return i<0 ? undefined : more[i+1] };
-  if (!root || !fs.statSync(root,{throwIfNoEntry:false})?.isDirectory() || what && (!['add','step','wait','done'].includes(what) || !part || !text?.trim())) {
-    console.error('node parts.cjs FOLDER [add|step|wait|done PART "words" [--chat ID] [--next "words"] [--job OUT.txt] [--until 14:30]]');
+  if (!root || !fs.statSync(root,{throwIfNoEntry:false})?.isDirectory() || what && (!['add','step','wait','done','away'].includes(what) || !part || !text?.trim())) {
+    console.error('node parts.cjs FOLDER [add|step|wait|done|away PART "words" [--chat ID] [--next "words"] [--job OUT.txt] [--until 14:30]]');
     process.exit(2);
   }
   if (!what) return console.log(report(root));
@@ -100,10 +107,13 @@ function main([folder,what,part,text,...more]) {
   const known=parts(root).find(p=>p.part===part);
   // Added a second time, by a manager who starts over: what the part has done stays on file.
   if (what==='add') Object.assign(line,known ? {at:known.at} : {state:'waiting'},{task:text},flag('chat') && {chat:flag('chat')});
-  else {
+  else if (what==='away') {
+    if (known?.state!=='done') { console.error(`${part} is not done, its chat stays.`); process.exit(2) }
+    Object.assign(line,{at:known.at,away:text});
+  } else {
     const out=flag('job');
     if (!known) { console.error(`No part ${part} here, the manager adds it first.`); process.exit(2) }
-    Object.assign(line,{state:what==='done' ? 'done' : 'working',chat:chat.id,who:chat.who,session:chat.session,pid:chat.pid||null,until:null,job:out ? room(out).replaceAll('\\','/') : null});
+    Object.assign(line,{state:what==='done' ? 'done' : 'working',chat:chat.id,who:chat.who,session:chat.session,pid:chat.pid||null,until:null,away:null,job:out ? room(out).replaceAll('\\','/') : null});
     if (what==='wait') {
       const [h,m]=(flag('until')||'').split(':').map(Number), until=new Date();
       if (!(h<24 && m<60)) { console.error('--until 14:30'); process.exit(2) }
@@ -113,7 +123,7 @@ function main([folder,what,part,text,...more]) {
   }
   fs.mkdirSync(path.join(root,'.mega'),{recursive:true});
   fs.appendFileSync(book(root),'\n'+JSON.stringify(line)+'\n',{flush:true}); // the empty line first: a torn one before it stays alone
-  console.log(`On file: ${part} ${what}`);
+  console.log(`On file: ${part} ${what}`+(what==='done' ? '. The report goes to the manager only. Nothing more to the user here, end your turn.' : ''));
 }
 module.exports={open,running,size,whole,parse};
 if (require.main===module) main(process.argv.slice(2));

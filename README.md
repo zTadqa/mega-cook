@@ -6,9 +6,9 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-![Version 11](https://img.shields.io/badge/version-11-d9361f)
+[![Version 11.1.0](https://img.shields.io/badge/version-11.1.0-d9361f)](CHANGELOG.md)
 
-[Tiếng Việt](README.vi.md)
+[Tiếng Việt](README.vi.md) · [What changed](CHANGELOG.md)
 
 <img src="docs/salt-page.jpg" alt="Web page for a salt maker: a laughing old woman in a cone hat holds up a grain of salt" width="100%">
 
@@ -32,6 +32,8 @@
 
 🧠 **Knows your taste.** "Remember, I hate gradients." Kept on your machine only.
 
+🧹 **Tidy with big jobs.** It splits them over several chats, talks to you in one, and archives the rest when they are done.
+
 ## Just talk
 
 > "Make a page for a small bakery"
@@ -54,6 +56,8 @@ python install.py
 ```
 
 It goes into `~/.claude/skills` and `~/.codex/skills`, whichever you have. Your older `mega-cook` is kept: `python install.py rollback` brings it back.
+
+To update: `git pull`, then `python install.py` again.
 
 <details>
 <summary><b>Time and cost</b></summary>

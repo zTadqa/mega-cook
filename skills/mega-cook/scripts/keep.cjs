@@ -28,6 +28,7 @@ function alive(pid,seen) {
   try { process.kill(pid,0) } catch (e) { if (e.code==='ESRCH') return false }
   if (!seen || process.platform!=='win32' || pid===process.pid) return true;
   const born=spawnSync('powershell',['-NoProfile','-Command',`([DateTimeOffset](Get-Process -Id ${+pid}).StartTime).ToUnixTimeMilliseconds()`],{encoding:'utf8',windowsHide:true}).stdout?.trim();
+  if (!born) try { process.kill(pid,0) } catch (e) { return e.code!=='ESRCH' } // the number's new owner ended while we asked
   return !(+born>seen+1000);
 }
 function holder(lock) {

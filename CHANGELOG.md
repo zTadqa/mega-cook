@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number for a skill that works differently, the second for something new, the third for repairs.
 
+## [1.2.1] - 2026-12-26
+
+### Changed
+- Every chat of a split job gets the effort its work needs, from medium for reading to max for research, instead of the manager's.
+- Chats report to the manager in three lines at most, and the manager tells you only what is done and what you must decide.
+
 ## [1.2.0] - 2026-12-26
 
 The numbering starts afresh here: 1.2.0 is newer than 11.1.0.
@@ -37,6 +43,7 @@ First public version.
 - Splits big jobs over several chats and goes on after the app was closed.
 - Works in Claude Code and Codex, with `install.py rollback` to go back.
 
+[1.2.1]: https://github.com/zTadqa/mega-cook/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/zTadqa/mega-cook/compare/v11.1.0...v1.2.0
 [11.1.0]: https://github.com/zTadqa/mega-cook/compare/v11.0.0...v11.1.0
 [11.0.0]: https://github.com/zTadqa/mega-cook/releases/tag/v11.0.0

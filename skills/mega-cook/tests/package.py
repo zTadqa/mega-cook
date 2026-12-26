@@ -8,7 +8,7 @@ SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
 REFS = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "references").glob("*.md"))}
 TEXT = SKILL + "\n".join(REFS.values())
 bad = []
-SPLIT = 3700  # 1,000 until 23/12, 2,600 until 26/12: the rest lets a split job survive a crash of the app, clears finished chats away, lets only the manager talk to the user, splits unasked and in every app
+SPLIT = 4400  # 1,000 until 23/12, 2,600 until 26/12: the rest lets a split job survive a crash of the app, clears finished chats away, lets only the manager talk to the user, splits unasked and in every app, gives every chat its effort
 
 
 beside = {name: subprocess.Popen([sys.executable, *flags, "-B", "-X", "utf8", str(ROOT / f"tests/{name}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace") for name, flags in (("ledger", ["-I"]), ("research", []))}
@@ -185,6 +185,7 @@ need(len(REFS["research.md"].encode()) <= 2560, "research.md over 2.5 KB")
 need(len(REFS.get("split.md", "").encode()) in range(1, SPLIT + 1), "split.md missing or over its ceiling")
 need(size() <= 1750, "SKILL.md over 1750 bytes")  # 1,500 until 26/12, now it also says when to split
 need(re.search(r"^- \*\*Two or more big parts[^\n]*add split[^\n]*unasked", SKILL, re.M) and "design or not" in SKILL.split("---")[1], "a big job is split only when somebody asks for it")
+need(all(w in REFS["split.md"] for w in ("Effort per card", "set_session_effort", "archive_session", "The user hears only the manager")), "split chats get no effort, stay lying about, or all talk to the user")
 need(max(size("work", "aim"), size("work", "design")) <= 7200, "an ordinary fix reads over 7200 bytes")  # 7,000 until the splitting line of 26/12
 need(size("work", "design", "new", "motion") <= 13150, "a large design reads over 13150 bytes when the lot falls badly")
 need(head + sum(steps[:2]) <= 6000, "up to the idea in words over 6000 bytes are read")

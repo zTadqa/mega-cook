@@ -6,7 +6,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-d9361f)](CHANGELOG.md)
+[![Version 1.2.1](https://img.shields.io/badge/version-1.2.1-d9361f)](CHANGELOG.md)
 
 [English](README.md) · [Có gì mới](CHANGELOG.md)
 

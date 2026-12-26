@@ -6,7 +6,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-[![Version 11.1.0](https://img.shields.io/badge/version-11.1.0-d9361f)](CHANGELOG.md)
+[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-d9361f)](CHANGELOG.md)
 
 [English](README.md) · [Có gì mới](CHANGELOG.md)
 
@@ -32,7 +32,7 @@
 
 🧠 **Nhớ gu.** "Nhớ là t ghét màu tím." Chỉ lưu trên máy bạn.
 
-🧹 **Việc lớn vẫn gọn.** Chia ra nhiều chat, chỉ nói với bạn ở một chat, xong thì tự cất mấy chat kia.
+🧹 **Việc lớn vẫn gọn.** Tự chia ra nhiều chat, chỉ nói với bạn ở một chat, xong thì tự cất mấy chat kia. Nói "một chat thôi" là không chia.
 
 ## Cứ nói bình thường
 
@@ -55,7 +55,7 @@ cd mega-cook
 python install.py
 ```
 
-Bản cũ được giữ lại, gõ `python install.py rollback` là quay về.
+Cài vào Claude Code, Codex, Antigravity và Copilot, máy có cái nào thì vào cái đó. OpenCode đọc chung bản của Claude Code. Bản cũ được giữ lại, gõ `python install.py rollback` là quay về.
 
 Cập nhật: `git pull` rồi chạy lại `python install.py`.
 

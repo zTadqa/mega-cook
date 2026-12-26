@@ -1,4 +1,4 @@
-"""python install.py            put MEGA COOK into Claude Code and Codex (only the ones found on this machine)
+"""python install.py            put MEGA COOK into Claude Code, Codex, Antigravity and Copilot (only the ones found on this machine, OpenCode reads Claude Code's)
 python install.py rollback   put back what was there before the last install"""
 import hashlib, os, re, shutil, sys, time
 from pathlib import Path
@@ -6,7 +6,8 @@ from pathlib import Path
 HOME = Path(os.environ.get("MEGA_HOME") or Path.home())
 SRC = Path(__file__).resolve().parent / "skills/mega-cook"
 KEEP = HOME / ".mega-cook/installed-before"
-HOSTS = [n for n in (".claude", ".codex") if (HOME / n).is_dir()]
+KNOWN = (".claude", ".codex", ".gemini/config", ".copilot")  # not ~/.agents: Codex would show the skill twice
+HOSTS = [n for n in KNOWN if (HOME / n).is_dir()]
 OLD = ("mega-cook", "mega-cook-v11")  # the second is the name of the trial
 
 VERSION = re.search(r"^# MEGA COOK (\S+)", (SRC / "SKILL.md").read_text(encoding="utf-8"), re.M)[1]
@@ -19,7 +20,7 @@ def mark(folder):
 
 def install():
     if not HOSTS:
-        raise SystemExit("Neither ~/.claude nor ~/.codex found, nothing installed.")
+        raise SystemExit("None of these found, nothing installed: " + ", ".join("~/" + n for n in KNOWN))
     while (stamp := KEEP / time.strftime("%Y%m%d-%H%M%S")).exists():
         time.sleep(0.2)
     for host in HOSTS:
@@ -44,7 +45,7 @@ def rollback():
     if not stamps:
         raise SystemExit("Nothing to go back to.")
     last = stamps[-1]
-    for host in (p.name for p in last.iterdir()):
+    for host in (n for n in KNOWN if (last / n).is_dir()):
         now = HOME / host / "skills/mega-cook"
         if now.exists():
             (KEEP / "undone" / last.name / host).mkdir(parents=True, exist_ok=True)

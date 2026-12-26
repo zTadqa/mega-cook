@@ -8,7 +8,7 @@ SKILL = (ROOT / "SKILL.md").read_text(encoding="utf-8")
 REFS = {p.name: p.read_text(encoding="utf-8") for p in sorted((ROOT / "references").glob("*.md"))}
 TEXT = SKILL + "\n".join(REFS.values())
 bad = []
-SPLIT = 2600  # 1,000 until 23/12, the rest lets a split job survive a crash of the app, clears finished chats away and lets only the manager talk to the user
+SPLIT = 3700  # 1,000 until 23/12, 2,600 until 26/12: the rest lets a split job survive a crash of the app, clears finished chats away, lets only the manager talk to the user, splits unasked and in every app
 
 
 beside = {name: subprocess.Popen([sys.executable, *flags, "-B", "-X", "utf8", str(ROOT / f"tests/{name}.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace") for name, flags in (("ledger", ["-I"]), ("research", []))}
@@ -183,11 +183,12 @@ need("soft" in REFS["motion.md"], "nobody says that a scene which saves itself i
 need(all(re.search(row, REFS["delegation.md"], re.M) for row in (r"^\| new web page \| Astra xhigh.*24/12", r"^\| cover, poster, any still picture \| Astra xhigh.*Opus")) and "has not looked yet" not in REFS["delegation.md"], "who the user chose to draw is not in the table")
 need(len(REFS["research.md"].encode()) <= 2560, "research.md over 2.5 KB")
 need(len(REFS.get("split.md", "").encode()) in range(1, SPLIT + 1), "split.md missing or over its ceiling")
-need(size() <= 1500, "SKILL.md over 1500 bytes")
-need(max(size("work", "aim"), size("work", "design")) <= 7000, "an ordinary fix reads over 7000 bytes")
-need(size("work", "design", "new", "motion") <= 13000, "a large design reads over 13000 bytes when the lot falls badly")
+need(size() <= 1750, "SKILL.md over 1750 bytes")  # 1,500 until 26/12, now it also says when to split
+need(re.search(r"^- \*\*Two or more big parts[^\n]*add split[^\n]*unasked", SKILL, re.M) and "design or not" in SKILL.split("---")[1], "a big job is split only when somebody asks for it")
+need(max(size("work", "aim"), size("work", "design")) <= 7200, "an ordinary fix reads over 7200 bytes")  # 7,000 until the splitting line of 26/12
+need(size("work", "design", "new", "motion") <= 13150, "a large design reads over 13150 bytes when the lot falls badly")
 need(head + sum(steps[:2]) <= 6000, "up to the idea in words over 6000 bytes are read")
-need(waived <= 13000, f"a new page without the two questions reads {waived} bytes, over 13000")
+need(waived <= 13150, f"a new page without the two questions reads {waived} bytes, over 13150")
 print("new page, answer by answer: idea %d, telling it %d, sketch %d, building %d byte" % tuple(steps))
 old = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 for ask, new, before in ASKS:

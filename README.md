@@ -6,7 +6,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-1f3fbf)
 ![Codex](https://img.shields.io/badge/Codex-1f3fbf)
-[![Version 11.1.0](https://img.shields.io/badge/version-11.1.0-d9361f)](CHANGELOG.md)
+[![Version 1.2.0](https://img.shields.io/badge/version-1.2.0-d9361f)](CHANGELOG.md)
 
 [Tiếng Việt](README.vi.md) · [What changed](CHANGELOG.md)
 
@@ -32,7 +32,7 @@
 
 🧠 **Knows your taste.** "Remember, I hate gradients." Kept on your machine only.
 
-🧹 **Tidy with big jobs.** It splits them over several chats, talks to you in one, and archives the rest when they are done.
+🧹 **Tidy with big jobs.** It splits them over several chats by itself, talks to you in one, and archives the rest when they are done. "One chat only" turns that off.
 
 ## Just talk
 
@@ -55,7 +55,7 @@ cd mega-cook
 python install.py
 ```
 
-It goes into `~/.claude/skills` and `~/.codex/skills`, whichever you have. Your older `mega-cook` is kept: `python install.py rollback` brings it back.
+It goes into Claude Code, Codex, Antigravity and Copilot, whichever you have. OpenCode reads the copy of Claude Code. Your older `mega-cook` is kept: `python install.py rollback` brings it back.
 
 To update: `git pull`, then `python install.py` again.
 

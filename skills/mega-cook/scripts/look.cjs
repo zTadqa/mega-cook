@@ -97,7 +97,7 @@ const bar = path.join(refs, 'bar.jpg').replaceAll('\\', '/');
 const own = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe');
 const py = process.env.CODEX_THREAD_ID && fs.existsSync(own) ? own.replaceAll('\\', '/') : 'python';
 const guide = list => list.filter(n => known.includes(n+'.md')).map(n => `\n=== ${n}.md\n${fs.readFileSync(path.join(refs, n+'.md'), 'utf8').trimEnd().replaceAll('python S/', py + ' S/')}`).join('\n')
-  + (list.some(n => n === 'new' || n === 'delegation') && !list.includes('split') ? '\nSeveral big separate parts → `look FOLDER split` first.' : '');
+  + (list.includes('delegation') && !list.includes('split') ? '\nTwo or more big separate parts → NOW `look FOLDER split`, and split without asking.' : '');
 const {job, now} = args.length || wanted.includes('new.md') || wanted.includes('work.md')
   ? stops.page(root,wanted,over,args,{guide,lot,bar,effort,py,alone}) : {};
 if (args.length) return console.log(now);

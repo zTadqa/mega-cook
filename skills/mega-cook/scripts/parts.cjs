@@ -83,17 +83,17 @@ function report(root) {
     }
     if (p.state==='waiting') { lines.push(`waiting   ${p.part}: not begun, ${p.task}`); continue }
     if (p.until>now) { lines.push(`paused    ${p.part}: until ${clock(p.until)}, ${p.why}`); continue }
-    // The chat's own process tells at once. Without one only silence tells.
+    // The chat's own process tells at once. Without one only silence tells, and an app we cannot look into gets longer.
     const quiet=now-Math.max(seen,p.until||0);
-    if (p.pid ? alive(p.pid,p.at) && quiet<QUIET : quiet<LATE) { lines.push(`working   ${p.part}: ${at}${last}${next}`); continue }
+    if (p.pid ? alive(p.pid,p.at) && quiet<QUIET : quiet<(p.who==='Other' ? QUIET : LATE)) { lines.push(`working   ${p.part}: ${at}${last}${next}`); continue }
     lines.push(`CUT OFF   ${p.part}: ${at}${last}${next}`);
     wake.push([p,`GO ON ${p.part}. You were cut off.${p.task ? ` Task: ${p.task}.` : ''}${p.did ? ` Last finished step: ${p.did}.` : ' No step was finished.'}${p.next ? ` Next: ${p.next}.` : ''}${job(p.job)} Look first at what is there already, repeat nothing that is finished.`]);
   }
   const clear=tidy.length ? ['','NOW check these reports, then clear their chats away, never one the user is talking in, and put each on file: parts.cjs FOLDER away PART "where the result is"',
     ...tidy.map(p=>`${p.part}: ${p.who==='Codex' ? `codex archive ${p.chat}` : `archive_session ${p.chat}`}`)] : [];
   if (!wake.length) return [...lines,'','Nothing was cut off. Wake nobody.',...clear].join('\n');
-  return [...lines,...clear,'',`NOW wake only ${wake.map(([p])=>p.part).join(', ')}, with exactly these words. Claude: SendMessage to the id, does list_sessions show it working → leave it. Codex: the user clicks the link and sends the words.`,
-    ...wake.map(([p,text])=>`${p.who==='Codex' ? `[${p.part}](codex://threads/${p.chat})` : p.chat||'no chat known, do it here'}: ${text}`),
+  return [...lines,...clear,'',`NOW wake only ${wake.map(([p])=>p.part).join(', ')}, with exactly these words. Claude: SendMessage to the id, does list_sessions show it working → leave it. Codex: the user clicks the link and sends the words. Another app: its own way to message a chat, or the user pastes the words there.`,
+    ...wake.map(([p,text])=>`${p.who==='Codex' ? `[${p.part}](codex://threads/${p.chat})` : p.chat||(p.who==='Other' ? `the chat of ${p.part}` : 'no chat known, do it here')}: ${text}`),
     'To the user one line: what goes on again. Never ask them which part.'].join('\n');
 }
 function main([folder,what,part,text,...more]) {
@@ -103,8 +103,9 @@ function main([folder,what,part,text,...more]) {
     process.exit(2);
   }
   if (!what) return console.log(report(root));
-  const chat=me(), line={at:Date.now(),part};
-  const known=parts(root).find(p=>p.part===part);
+  const line={at:Date.now(),part}, known=parts(root).find(p=>p.part===part);
+  let chat=me();
+  if (chat.who==='Terminal') chat={who:'Other',id:known?.chat}; // an app that names no chat of its own: what the manager wrote stays
   // Added a second time, by a manager who starts over: what the part has done stays on file.
   if (what==='add') Object.assign(line,known ? {at:known.at} : {state:'waiting'},{task:text},flag('chat') && {chat:flag('chat')});
   else if (what==='away') {

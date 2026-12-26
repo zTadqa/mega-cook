@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number for a skill that works differently, the second for something new, the third for repairs.
 
+## [1.3.0] - 2026-12-26
+
+### Added
+- Before anything bigger than a small fix it asks once whether helpers may join: Codex for heavy code, a small model for reading. The idea and the final check stay with the main model. One yes holds for the whole job.
+
 ## [1.2.1] - 2026-12-26
 
 ### Changed
@@ -43,6 +48,7 @@ First public version.
 - Splits big jobs over several chats and goes on after the app was closed.
 - Works in Claude Code and Codex, with `install.py rollback` to go back.
 
+[1.3.0]: https://github.com/zTadqa/mega-cook/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/zTadqa/mega-cook/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/zTadqa/mega-cook/compare/v11.1.0...v1.2.0
 [11.1.0]: https://github.com/zTadqa/mega-cook/compare/v11.0.0...v11.1.0
